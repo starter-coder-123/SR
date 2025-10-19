@@ -1,6 +1,6 @@
-# Shree Ratnam — Hotel AI Voice Assistant (AVA)
+# Shree Rathnam — Hotel AI Voice Assistant (AVA)
 
-This is a Next.js application that provides a voice-first ordering assistant for the Shree Ratnam hotel. It features a full menu dashboard, real-time item availability management, and a GenAI-powered voice assistant for taking orders.
+This is a Next.js application that provides a voice-first ordering assistant for the Shree Rathnam hotel. It features a full menu dashboard, real-time item availability management, and a GenAI-powered voice assistant for taking orders.
 
 ## Features
 

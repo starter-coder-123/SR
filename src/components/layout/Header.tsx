@@ -22,7 +22,7 @@ export default function Header() {
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <UtensilsCrossed className="h-6 w-6" />
             <span className="font-bold sm:inline-block">
-              Shree Ratnam AVA
+              Shree Rathnam AVA
             </span>
           </Link>
           <nav className="flex items-center space-x-6 text-sm font-medium">

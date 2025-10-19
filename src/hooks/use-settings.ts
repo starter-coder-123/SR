@@ -9,7 +9,7 @@ interface Settings {
   wakeWord: string;
 }
 
-const SETTINGS_KEY = 'shree-ratnam-ava-settings';
+const SETTINGS_KEY = 'shree-rathnam-ava-settings';
 
 const defaultSettings: Settings = {
   language: 'en-IN',

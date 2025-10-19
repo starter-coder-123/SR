@@ -8,8 +8,8 @@ import { Toaster } from '@/components/ui/toaster';
 const inter = Inter({ subsets: ['latin'], variable: '--font-body' });
 
 export const metadata: Metadata = {
-  title: 'Shree Ratnam AVA',
-  description: 'AI Voice Assistant for Shree Ratnam Hotel',
+  title: 'Shree Rathnam AVA',
+  description: 'AI Voice Assistant for Shree Rathnam Hotel',
 };
 
 export default function RootLayout({
