@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { useMemo } from 'react';
-import { useMenu } from '@/hooks/use-menu';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -12,10 +11,14 @@ import { useToast } from '@/hooks/use-toast';
 import type { MenuItem } from '@/types';
 import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 import { Utensils } from 'lucide-react';
+import menuItemsData from '@/lib/menu_sample.json';
+
+const menuItems: MenuItem[] = menuItemsData.map(item => ({...item, id: item.name_lower}));
 
 export default function UnavailableItems() {
-  const { menuItems, loading, error } = useMenu();
   const { toast } = useToast();
+  const loading = false;
+  const error = null;
 
   const unavailableItems = useMemo(
     () => menuItems.filter((item) => !item.available).sort((a,b) => a.name.localeCompare(b.name)),
@@ -23,40 +26,21 @@ export default function UnavailableItems() {
   );
 
   const handleRemove = async (item: MenuItem) => {
-    const { success, error, removedItem } = await removeMenuItem(item);
-    if (success && removedItem) {
-      toast({
-        title: `Removed "${removedItem.name}"`,
-        description: 'The item has been permanently removed from the menu.',
-        action: (
-          <Button variant="secondary" size="sm" onClick={() => handleUndo(removedItem)}>
-            Undo
-          </Button>
-        ),
-      });
-    } else {
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: error,
-      });
-    }
+    // This will not work until firestore is connected and seeded
+    toast({
+      variant: 'destructive',
+      title: 'Action Disabled',
+      description: 'Removing items is disabled when using local menu data.',
+    });
   };
 
   const handleUndo = async (item: MenuItem) => {
-    const { success, error } = await addMenuItem(item);
-    if (success) {
-      toast({
-        title: 'Restored',
-        description: `"${item.name}" has been added back to the menu.`,
-      });
-    } else {
-      toast({
+    // This will not work until firestore is connected and seeded
+     toast({
         variant: 'destructive',
-        title: 'Error',
-        description: error,
+        title: 'Action Disabled',
+        description: 'Undoing remove is disabled when using local menu data.',
       });
-    }
   };
 
   return (

@@ -18,14 +18,12 @@ export function MenuItemCard({ item }: MenuItemCardProps) {
   const CategoryIcon = getCategoryIcon(item.category);
 
   const handleAvailabilityChange = async (checked: boolean) => {
-    const { success, error } = await updateMenuItemAvailability(item.id, checked);
-    if (!success) {
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: error,
-      });
-    }
+    // This will not work until firestore is connected and seeded
+    toast({
+      variant: 'destructive',
+      title: 'Action Disabled',
+      description: 'Changing availability is disabled when using local menu data.',
+    });
   };
 
   return (
@@ -39,7 +37,7 @@ export function MenuItemCard({ item }: MenuItemCardProps) {
             </Label>
             <Switch
               id={`available-${item.id}`}
-              defaultChecked={item.available}
+              checked={item.available}
               onCheckedChange={handleAvailabilityChange}
             />
           </div>

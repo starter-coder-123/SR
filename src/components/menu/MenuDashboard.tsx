@@ -2,7 +2,6 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { useMenu } from '@/hooks/use-menu';
 import { MenuItemCard } from './MenuItemCard';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -10,9 +9,14 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Frown } from 'lucide-react';
+import menuItemsData from '@/lib/menu_sample.json';
+import type { MenuItem } from '@/types';
+
+const menuItems: MenuItem[] = menuItemsData.map(item => ({...item, id: item.name_lower}));
 
 export default function MenuDashboard() {
-  const { menuItems, loading, error } = useMenu();
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<Error | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
 
@@ -58,10 +62,9 @@ export default function MenuDashboard() {
 
       {error && (
         <Alert variant="destructive">
-          <AlertTitle>Error Loading Menu</AlertTitle>
+          <AlertTitle>Error</AlertTitle>
           <AlertDescription>
-            Could not load menu from the database. Displaying local fallback data.
-            Please check your connection and Firestore setup.
+            {error.message}
           </AlertDescription>
         </Alert>
       )}
