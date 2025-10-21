@@ -4,7 +4,6 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 
 interface SpeechRecognitionOptions {
   onTranscript: (transcript: string) => void;
-  language?: string;
 }
 
 interface SpeechRecognitionApi {
@@ -24,7 +23,6 @@ declare global {
 
 export function useSpeechRecognition({
   onTranscript,
-  language = 'en-US',
 }: SpeechRecognitionOptions): SpeechRecognitionApi {
   const [isListening, setIsListening] = useState(false);
   const recognitionRef = useRef<SpeechRecognition | null>(null);
@@ -39,7 +37,6 @@ export function useSpeechRecognition({
     const recognition = new SpeechRecognition();
     recognition.continuous = false;
     recognition.interimResults = false;
-    recognition.lang = language;
     recognitionRef.current = recognition;
 
     recognition.onresult = (event) => {
@@ -60,7 +57,7 @@ export function useSpeechRecognition({
       setIsListening(false);
     };
 
-  }, [onTranscript, language]);
+  }, [onTranscript]);
 
   const startListening = useCallback(() => {
     if (recognitionRef.current && !isListening) {

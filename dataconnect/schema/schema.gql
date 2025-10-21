@@ -1,0 +1,22 @@
+type Restaurant @table {
+  name: String!
+  location: String!
+  phoneNumber: String
+  website: String
+}
+
+type MenuItem @table {
+  name: String!
+  price: Float!
+  isAvailable: Boolean!
+  description: String
+  imageUrl: String
+  restaurant: Restaurant
+  category: Category
+}
+
+type Category @table {
+  name: String!
+  description: String
+  restaurant: Restaurant
+}

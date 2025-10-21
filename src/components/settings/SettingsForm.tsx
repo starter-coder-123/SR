@@ -3,11 +3,10 @@
 import { useSettings } from '@/hooks/use-settings';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
 
 export default function SettingsForm() {
-  const { settings, setLanguage, setWakeWord, isLoaded } = useSettings();
+  const { settings, setWakeWord, isLoaded } = useSettings();
 
   if (!isLoaded) {
     return (
@@ -29,23 +28,10 @@ export default function SettingsForm() {
       <CardHeader>
         <CardTitle>Voice Assistant</CardTitle>
         <CardDescription>
-          Customize language and other voice settings. Changes are saved automatically.
+          Changes are saved automatically.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
-        <div className="space-y-2">
-          <Label htmlFor="language">Language</Label>
-          <Select value={settings.language} onValueChange={setLanguage}>
-            <SelectTrigger id="language" className="w-full">
-              <SelectValue placeholder="Select a language" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="en-IN">English (India)</SelectItem>
-              <SelectItem value="hi-IN">Hindi (India)</SelectItem>
-              <SelectItem value="kn-IN">Kannada (India)</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
         <div className="space-y-2">
           <Label htmlFor="wakeword">Wake Word</Label>
           <Input
